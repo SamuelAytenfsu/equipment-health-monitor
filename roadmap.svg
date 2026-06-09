@@ -1,0 +1,151 @@
+<svg width="900" viewBox="0 0 900 960" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Industrial Equipment Health Monitor - Project Architecture</title>
+<desc>Full project architecture showing data flow from UCI dataset through ML pipeline to Streamlit dashboard</desc>
+
+<style>
+  .bg { fill: #f8f9fa; }
+  .title-box { fill: #0f6e56; rx: 14; }
+  .title-text { fill: #ffffff; font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; }
+  .sub-text { fill: #d1fae5; font-family: Arial, sans-serif; font-size: 13px; }
+  .label { fill: #888; font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 1.5px; }
+  .box-blue { fill: #e6f1fb; stroke: #185fa5; stroke-width: 1; }
+  .box-purple { fill: #eeedfe; stroke: #534ab7; stroke-width: 1; }
+  .box-amber { fill: #faeeda; stroke: #854f0b; stroke-width: 1; }
+  .box-coral { fill: #faece7; stroke: #993c1d; stroke-width: 1; }
+  .box-green { fill: #eaf3de; stroke: #3b6d11; stroke-width: 1; }
+  .box-gray  { fill: #f1efe8; stroke: #5f5e5a; stroke-width: 1; }
+  .box-teal  { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1; }
+  .h-blue   { fill: #0c447c; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; }
+  .h-purple { fill: #3c3489; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; }
+  .h-amber  { fill: #633806; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; }
+  .h-coral  { fill: #712b13; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; }
+  .h-green  { fill: #27500a; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; }
+  .h-gray   { fill: #444441; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; }
+  .h-teal   { fill: #085041; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; }
+  .s-blue   { fill: #185fa5; font-family: Arial, sans-serif; font-size: 12px; }
+  .s-purple { fill: #534ab7; font-family: Arial, sans-serif; font-size: 12px; }
+  .s-amber  { fill: #854f0b; font-family: Arial, sans-serif; font-size: 12px; }
+  .s-coral  { fill: #993c1d; font-family: Arial, sans-serif; font-size: 12px; }
+  .s-green  { fill: #3b6d11; font-family: Arial, sans-serif; font-size: 12px; }
+  .s-gray   { fill: #5f5e5a; font-family: Arial, sans-serif; font-size: 12px; }
+  .s-teal   { fill: #0f6e56; font-family: Arial, sans-serif; font-size: 12px; }
+  .arr { stroke: #888; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  .divider { stroke: #ddd; stroke-width: 0.8; }
+</style>
+
+<defs>
+  <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- Background -->
+<rect width="900" height="960" fill="#ffffff"/>
+
+<!-- Title -->
+<rect x="30" y="20" width="840" height="68" rx="14" class="title-box"/>
+<text class="title-text" x="450" y="50" text-anchor="middle" dominant-baseline="central">🏭 Industrial Equipment Health Monitor</text>
+<text class="sub-text" x="450" y="72" text-anchor="middle" dominant-baseline="central">Python · Java · Streamlit · scikit-learn · UCI AI4I 2020 · Free &amp; Open Source</text>
+
+<!-- Layer: Data Source -->
+<text class="label" x="450" y="116" text-anchor="middle">DATA SOURCE</text>
+<line x1="80" y1="116" x2="300" y2="116" class="divider"/>
+<line x1="600" y1="116" x2="820" y2="116" class="divider"/>
+<rect x="230" y="126" width="440" height="58" rx="10" class="box-blue"/>
+<text class="h-blue" x="450" y="149" text-anchor="middle" dominant-baseline="central">UCI AI4I 2020 Predictive Maintenance Dataset</text>
+<text class="s-blue" x="450" y="169" text-anchor="middle" dominant-baseline="central">10,000 records · air temp · process temp · rotational speed · torque · tool wear</text>
+<line x1="450" y1="184" x2="450" y2="208" class="arr"/>
+
+<!-- Layer: Pipeline -->
+<text class="label" x="450" y="222" text-anchor="middle">DATA PIPELINE</text>
+<line x1="80" y1="222" x2="300" y2="222" class="divider"/>
+<line x1="600" y1="222" x2="820" y2="222" class="divider"/>
+
+<rect x="60" y="234" width="230" height="58" rx="10" class="box-purple"/>
+<text class="h-purple" x="175" y="257" text-anchor="middle" dominant-baseline="central">Data Ingestion</text>
+<text class="s-purple" x="175" y="277" text-anchor="middle" dominant-baseline="central">ucimlrepo · Python</text>
+
+<rect x="335" y="234" width="230" height="58" rx="10" class="box-purple"/>
+<text class="h-purple" x="450" y="257" text-anchor="middle" dominant-baseline="central">Data Cleaning</text>
+<text class="s-purple" x="450" y="277" text-anchor="middle" dominant-baseline="central">pandas · type casting</text>
+
+<rect x="610" y="234" width="230" height="58" rx="10" class="box-purple"/>
+<text class="h-purple" x="725" y="257" text-anchor="middle" dominant-baseline="central">Feature Engineering</text>
+<text class="s-purple" x="725" y="277" text-anchor="middle" dominant-baseline="central">StandardScaler · labels</text>
+
+<line x1="290" y1="263" x2="333" y2="263" class="arr"/>
+<line x1="565" y1="263" x2="608" y2="263" class="arr"/>
+<line x1="450" y1="292" x2="450" y2="316" class="arr"/>
+
+<!-- Layer: ML Models -->
+<text class="label" x="450" y="330" text-anchor="middle">ML MODELS</text>
+<line x1="80" y1="330" x2="330" y2="330" class="divider"/>
+<line x1="570" y1="330" x2="820" y2="330" class="divider"/>
+
+<rect x="40" y="342" width="240" height="72" rx="10" class="box-amber"/>
+<text class="h-amber" x="160" y="366" text-anchor="middle" dominant-baseline="central">Isolation Forest</text>
+<text class="s-amber" x="160" y="384" text-anchor="middle" dominant-baseline="central">Unsupervised anomaly</text>
+<text class="s-amber" x="160" y="400" text-anchor="middle" dominant-baseline="central">detection</text>
+
+<rect x="330" y="342" width="240" height="72" rx="10" class="box-amber"/>
+<text class="h-amber" x="450" y="366" text-anchor="middle" dominant-baseline="central">Random Forest</text>
+<text class="s-amber" x="450" y="384" text-anchor="middle" dominant-baseline="central">Binary failure prediction</text>
+<text class="s-amber" x="450" y="400" text-anchor="middle" dominant-baseline="central">200 estimators</text>
+
+<rect x="620" y="342" width="240" height="72" rx="10" class="box-amber"/>
+<text class="h-amber" x="740" y="366" text-anchor="middle" dominant-baseline="central">Gradient Boosting</text>
+<text class="s-amber" x="740" y="384" text-anchor="middle" dominant-baseline="central">5-class failure type</text>
+<text class="s-amber" x="740" y="400" text-anchor="middle" dominant-baseline="central">classification</text>
+
+<line x1="200" y1="414" x2="380" y2="444" class="arr"/>
+<line x1="450" y1="414" x2="450" y2="444" class="arr"/>
+<line x1="700" y1="414" x2="520" y2="444" class="arr"/>
+
+<!-- Layer: Backend -->
+<text class="label" x="450" y="458" text-anchor="middle">BACKEND API</text>
+<line x1="80" y1="458" x2="300" y2="458" class="divider"/>
+<line x1="600" y1="458" x2="820" y2="458" class="divider"/>
+<rect x="230" y="468" width="440" height="58" rx="10" class="box-coral"/>
+<text class="h-coral" x="450" y="491" text-anchor="middle" dominant-baseline="central">Java Spring Boot REST API</text>
+<text class="s-coral" x="450" y="511" text-anchor="middle" dominant-baseline="central">GET /api/sensor-data · GET /api/stats · localhost:8080 · CORS enabled</text>
+<line x1="450" y1="526" x2="450" y2="550" class="arr"/>
+
+<!-- Layer: Dashboard -->
+<text class="label" x="450" y="564" text-anchor="middle">STREAMLIT DASHBOARD</text>
+<line x1="80" y1="564" x2="270" y2="564" class="divider"/>
+<line x1="630" y1="564" x2="820" y2="564" class="divider"/>
+
+<rect x="40" y="574" width="248" height="72" rx="10" class="box-green"/>
+<text class="h-green" x="164" y="598" text-anchor="middle" dominant-baseline="central">KPI Cards</text>
+<text class="s-green" x="164" y="616" text-anchor="middle" dominant-baseline="central">failures · anomalies</text>
+<text class="s-green" x="164" y="632" text-anchor="middle" dominant-baseline="central">risk count · avg torque</text>
+
+<rect x="326" y="574" width="248" height="72" rx="10" class="box-green"/>
+<text class="h-green" x="450" y="598" text-anchor="middle" dominant-baseline="central">Interactive Charts</text>
+<text class="s-green" x="450" y="616" text-anchor="middle" dominant-baseline="central">scatter · histogram</text>
+<text class="s-green" x="450" y="632" text-anchor="middle" dominant-baseline="central">bar · anomaly overlay</text>
+
+<rect x="612" y="574" width="248" height="72" rx="10" class="box-green"/>
+<text class="h-green" x="736" y="598" text-anchor="middle" dominant-baseline="central">AI Chatbot</text>
+<text class="s-green" x="736" y="616" text-anchor="middle" dominant-baseline="central">Claude API · live data</text>
+<text class="s-green" x="736" y="632" text-anchor="middle" dominant-baseline="central">context-aware answers</text>
+
+<line x1="450" y1="646" x2="450" y2="670" class="arr"/>
+
+<!-- Layer: Deploy -->
+<text class="label" x="450" y="684" text-anchor="middle">DEPLOYMENT</text>
+<line x1="80" y1="684" x2="300" y2="684" class="divider"/>
+<line x1="600" y1="684" x2="820" y2="684" class="divider"/>
+
+<rect x="100" y="694" width="300" height="58" rx="10" class="box-gray"/>
+<text class="h-gray" x="250" y="717" text-anchor="middle" dominant-baseline="central">GitHub Repository</text>
+<text class="s-gray" x="250" y="737" text-anchor="middle" dominant-baseline="central">version control · portfolio showcase</text>
+
+<rect x="500" y="694" width="300" height="58" rx="10" class="box-gray"/>
+<text class="h-gray" x="650" y="717" text-anchor="middle" dominant-baseline="central">Streamlit Cloud</text>
+<text class="s-gray" x="650" y="737" text-anchor="middle" dominant-baseline="central">free hosting · public live URL</text>
+
+<!-- Footer -->
+<rect x="30" y="780" width="840" height="44" rx="10" class="box-teal"/>
+<text class="h-teal" x="450" y="802" text-anchor="middle" dominant-baseline="central">VS Code · Python 3.10+ · Java 17+ · All tools 100% free · UCI CC BY 4.0 License</text>
+</svg>
