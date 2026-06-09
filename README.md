@@ -15,7 +15,7 @@ It is built to reflect real-world use cases in **predictive maintenance**, close
 ## 🗺️ Project Architecture
 
 > *(See `roadmap.svg` in the root of this repo for the full visual)*
-
+![Project Architecture](roadmap.svg)
 ```
 UCI AI4I 2020 Dataset (10,000 records)
         ↓
@@ -241,7 +241,3 @@ Senior Data & AI Engineer · Microsoft Fabric Certified · 8+ Years Experience
 
 ---
 
-## 📄 License
-
-This project is open source under the [MIT License](LICENSE).
-Dataset licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) via UCI ML Repository.
